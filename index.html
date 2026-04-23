@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopee AI Verification System</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="app-container">
+        
+        <!-- Splash Screen -->
+        <div id="splash-screen" class="screen active">
+            <div class="shopee-logo">
+                <i class="fa-solid fa-bag-shopping"></i>
+            </div>
+            <div class="loading-dots">
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+            </div>
+        </div>
+
+        <!-- Home / Store Screen -->
+        <div id="store-screen" class="screen">
+            <header>
+                <i class="fa-solid fa-arrow-left back-btn"></i>
+                <h2>Detail Produk</h2>
+                <i class="fa-solid fa-share-nodes"></i>
+            </header>
+            <div class="content">
+                <img src="" id="main-product-img" class="product-hero" alt="Sofa">
+                <div class="product-info">
+                    <p class="price">RP 4.250.000</p>
+                    <h1 class="product-title">Sofa Sectional Premium Modern - Bulky Items Edition (Grey)</h1>
+                    
+                    <div class="insurance-banner">
+                        <div class="insurance-icon">
+                            <i class="fa-solid fa-shield-check"></i>
+                        </div>
+                        <div class="insurance-text">
+                            <h4>Automatic Insurance Inclusion</h4>
+                            <p>Pesanan bulky > Rp 1JT otomatis dilindungi asuransi logistik Shopee.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-action">
+                <div class="btn-primary" onclick="showScreen('checkout-screen')">Beli Sekarang</div>
+            </div>
+        </div>
+
+        <!-- Checkout Screen -->
+        <div id="checkout-screen" class="screen">
+            <header>
+                <i class="fa-solid fa-arrow-left back-btn" onclick="showScreen('store-screen')"></i>
+                <h2>Checkout</h2>
+                <div></div>
+            </header>
+            <div class="content" style="padding: 20px;">
+                <div style="background: #fff; padding: 15px; border-radius: 12px; margin-bottom: 15px;">
+                    <div style="display: flex; gap: 15px;">
+                        <img src="" class="item-thumb" style="width: 60px; height: 60px; border-radius: 8px; object-fit: cover;">
+                        <div>
+                            <p style="font-size: 14px; font-weight: 600;">Sofa Sectional Premium</p>
+                            <p style="font-size: 12px; color: var(--text-muted);">Varian: Grey</p>
+                            <p style="color: var(--primary); font-weight: 700; margin-top: 5px;">Rp 4.250.000</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Protected Label -->
+                <div style="background: linear-gradient(135deg, #1a1a1a 0%, #333 100%); color: #fff; padding: 15px; border-radius: 12px; display: flex; align-items: center; justify-content: space-between;">
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <i class="fa-solid fa-circle-check" style="color: #4cd137;"></i>
+                        <span style="font-weight: 600; font-size: 14px;">Protected by Shopee</span>
+                    </div>
+                    <span style="font-size: 10px; opacity: 0.8;">Zero-Risk Checkout</span>
+                </div>
+                
+                <div style="margin-top: 20px;">
+                    <p style="font-size: 12px; color: var(--text-muted); line-height: 1.6;">
+                        Asuransi otomatis aktif untuk barang berisiko tinggi. Shopee menjamin ganti rugi 100% jika terjadi kerusakan selama pengiriman.
+                    </p>
+                </div>
+            </div>
+            <div class="footer-action">
+                <div class="btn-primary" onclick="simulateOrder()">Buat Pesanan</div>
+            </div>
+        </div>
+
+        <!-- Claim Screen -->
+        <div id="claim-screen" class="screen">
+            <header>
+                <i class="fa-solid fa-arrow-left back-btn" onclick="showScreen('store-screen')"></i>
+                <h2>Claims Center</h2>
+                <div></div>
+            </header>
+            <div class="content" style="padding: 20px;">
+                <div class="verification-card">
+                    <div class="verification-status">
+                        <div id="status-dot" class="status-indicator"></div>
+                        <span id="status-text" style="font-weight: 600; font-size: 14px;">Menunggu Unggahan Foto</span>
+                    </div>
+                    
+                    <div class="ai-processor">
+                        <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 10px;">
+                            Unggah foto kerusakan untuk verifikasi AI instan.
+                        </p>
+                        <div id="upload-box" class="upload-area" onclick="triggerUpload()">
+                            <i class="fa-solid fa-camera" style="font-size: 30px; margin-bottom: 10px;"></i>
+                            <span>Tap untuk unggah foto</span>
+                        </div>
+                        
+                        <div id="ai-log-container" class="ai-log" style="display: none;">
+                            <!-- AI Logs will appear here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-action" id="claim-footer" style="display: none;">
+                <div class="btn-primary" id="final-action-btn">Proses Pengembalian Dana</div>
+            </div>
+        </div>
+
+        <!-- Success Screen -->
+        <div id="success-screen" class="screen">
+            <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 40px; text-align: center;">
+                <div style="width: 80px; height: 80px; background: var(--success); border-radius: 50%; display: flex; justify-content: center; align-items: center; color: #fff; font-size: 40px; margin-bottom: 20px;">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+                <h2 style="margin-bottom: 10px;">Klaim Disetujui!</h2>
+                <p style="color: var(--text-muted); font-size: 14px; line-height: 1.6;">
+                    Verifikasi AI berhasil mengidentifikasi kerusakan tingkat tinggi pada produk bulky Anda. Pengembalian dana sebesar <span style="font-weight: 700; color: var(--primary);">Rp 4.250.000</span> telah diteruskan ke ShopeePay Anda.
+                </p>
+                <div class="btn-primary" style="margin-top: 30px;" onclick="location.reload()">Selesai</div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
